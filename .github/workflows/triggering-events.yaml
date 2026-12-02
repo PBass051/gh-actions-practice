@@ -1,0 +1,25 @@
+name: Triggering Events
+
+on:
+  push:
+    branches: 
+      - main
+
+  pull_requests:
+    branches:
+      - main
+    types: [opened, synchronize, reopened]
+
+  schedule: 
+    - cron: "0 0 * * *"
+
+  workflow_dispatch:
+
+jobs:
+  echo-event:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Dump full event JSON
+        run: |
+          echo "=== $GITHUB_EVENT_NAME payload ==="
+          cat "$GITHUB_EVENT_PATH"
