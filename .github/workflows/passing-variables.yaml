@@ -20,10 +20,10 @@ jobs:
           # 2) Job-Scoped environment variable
           echo "FOO=${foo}" >> $GITHUB_ENV
 
-       - name:
-         run: |
-           echo "FOO (set via GITHUB_ENV):  $FOO"
-           echo "foo (step output):         ${{ steps.generate-foo.outputs.foo }}"
+      - name:
+        run: |
+          echo "FOO (set via GITHUB_ENV):  $FOO"
+          echo "foo (step output):         ${{ steps.generate-foo.outputs.foo }}"
 
   consumer:
     runs-on: ubuntu-24.04
