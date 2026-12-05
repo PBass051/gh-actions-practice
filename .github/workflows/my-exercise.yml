@@ -21,7 +21,7 @@ jobs:
           hour=$((10#$(date +%I)))
           meridian=$(date +%p)
 
-          if (( (hour > 6) && [[ "$meridian" == "AM" ]] )) || (( (hour > 6) && [[ "$meridian" == "PM" ]] )); then
+          if (( hour > 6 )) && [[ "$meridian" == "AM" ]] || (( hour > 6 )) && [[ "$meridian" == "PM" ]]; then
             echo "Get to work $NAME"
           else
             echo "You can rest $NAME"
