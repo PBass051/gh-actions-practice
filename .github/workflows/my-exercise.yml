@@ -12,17 +12,18 @@ env:
   NAME: "Pietro"
 
 jobs:
-  runs-on: ubuntu-24.04
-  steps:
-    - name: Greeter
-      run: |
-        echo "=== MY FIRST GH ACTIONS EXERCISE ==="
-        hour=$((10#$(date +%I)))
-        meridian=$(date +%p)
+  greet:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Greeter
+        run: |
+          echo "=== MY FIRST GH ACTIONS EXERCISE ==="
+          hour=$((10#$(date +%I)))
+          meridian=$(date +%p)
 
-        if (( (hour > 6) && [[ "$meridian" == "AM" ]] )) || (( (hour > 6) && [[ "$meridian" == "PM" ]] )); then
-          echo "Get to work $NAME"
-        else
-          echo "You can rest $NAME"
-        fi
+          if (( (hour > 6) && [[ "$meridian" == "AM" ]] )) || (( (hour > 6) && [[ "$meridian" == "PM" ]] )); then
+            echo "Get to work $NAME"
+          else
+            echo "You can rest $NAME"
+          fi
 
