@@ -17,10 +17,10 @@ jobs:
     - name: Greeter
       run: |
         echo "=== MY FIRST GH ACTIONS EXERCISE ==="
-        hour=$(date | awk '{print $4}' | cut -d ":" -f 1)
-        meridian=$(date | awk '{print $5}')
+        hour=$((10#$(date +%I)))
+        meridian=$(date +%p)
 
-        if (( (hour > 6) && [[ "$meridian" == "AM" ]] )) || (( (hour > 6) && [[ "$meridian" == "PM" ]]; then
+        if (( (hour > 6) && [[ "$meridian" == "AM" ]] )) || (( (hour > 6) && [[ "$meridian" == "PM" ]] )); then
           echo "Get to work $NAME"
         else
           echo "You can rest $NAME"
