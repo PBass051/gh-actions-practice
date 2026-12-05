@@ -1,0 +1,30 @@
+name: My 2nd Exercise
+
+on: 
+  push:
+    branches:
+      - main
+        "exercise-2"
+    
+    workflow_dispatch:
+
+
+jobs:
+  test-job-1:
+    runs-on: ubuntu-24.04
+    outputs:
+      out: ${{ steps.generate-out.output.example }}
+    steps:
+      - name: Generate and Export Output
+        id: generate-out
+        run: |
+          example=$(date)
+
+          echo "example=${example}" >> "$GITHUB_OUTPUT"
+          
+          echo "EXAMPLE=${example}" >> "$GITHUB_ENV"
+
+      - name: Inspect values inside producer
+        run: |
+          echo "Date from GITHUB_ENV:  $EXAMPLE"
+          echo "Date from step output: $example"
