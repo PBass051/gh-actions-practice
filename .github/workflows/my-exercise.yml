@@ -1,0 +1,27 @@
+name: Exercise 1
+
+on: 
+  push:
+    branches:
+      - "exercise-1"
+      - main
+  
+  workflow_dispatch:
+
+env:
+  NAME: "Pietro"
+
+jobs:
+  runs-on: ubuntu-24.04
+  steps:
+    run: |
+      echo "=== MY FIRST GH ACTIONS EXERCISE ==="
+      hour=$(date | awk '{print $4}' | cut -d ":" -f 1)
+      meridian=$(date | awk '{print $5}')
+
+      if (( (hour > 6) && [[ "$meridian" == "AM" ]] )) || (( (hour > 6) && [[ "$meridian" == "PM" ]]; then
+        echo "Get to work $NAME"
+      else
+        echo "You can rest $NAME"
+      fi
+
